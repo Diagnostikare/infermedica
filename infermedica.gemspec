@@ -11,6 +11,6 @@ Gem::Specification.new do |s|
   s.license = 'MIT'
   s.required_ruby_version = '>= 2.0'
   s.homepage = 'https://github.com/mjskier/infermedica'
-  s.add_runtime_dependency 'json', '~>1.8', '>= 1.8.3'
+  s.add_runtime_dependency 'json', '~> 2.6', '>= 2.6.3'
 end
 
