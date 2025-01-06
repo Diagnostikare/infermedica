@@ -182,6 +182,11 @@ module Infermedica
       response = @connection.post('/suggest', symptoms.to_json)
     end
 
+    # Submit a diagnosis object to get a recommend specialist
+    def recommend_specialist(diag)
+      response = @connection.post('/recommend_specialist', diag.to_json)
+    end
+
     # Create a new Infermedica::Api object.
     # Takes a hash as argument.
     # The *api_id* and *api_key* entries are required.
