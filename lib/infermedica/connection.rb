@@ -28,15 +28,14 @@ module Infermedica
       uri = URI.parse(@endpoint)
       @http = Net::HTTP.new(uri.host, uri.port)
       @http.use_ssl = true
+      @http.verify_mode = OpenSSL::SSL::VERIFY_NONE
 
       @headers = {
         'App-Id':  @api_id,
-        'App-Key': @api_key,
+        'App-Key': @api_key
       }
-      @headers['Version'] = 'v4' if args.key?(:covid)
       @headers['Dev-Mode'] = args[:dev_mode] if args.key?(:dev_mode)
       @headers['Model'] = args[:model] if args.key?(:model)
-      @headers['Interview-Id'] = args[:interview_id] if args.key?(:interview_id)
     end
 
     # TODO: Might have to deal with args
@@ -47,7 +46,7 @@ module Infermedica
       if path.include?('covid19')
         request = Net::HTTP::Get.new(path, @headers)
       else
-        request = Net::HTTP::Get.new('/v3' + path, @headers)
+        request = Net::HTTP::Get.new('/v2' + path, @headers)
       end
       send_request(request)
     end
@@ -60,7 +59,7 @@ module Infermedica
       if path.include?('covid19')
         request = Net::HTTP::Post.new(path, @headers)
       else
-        request = Net::HTTP::Post.new('/v3' + path, @headers)
+        request = Net::HTTP::Post.new('/v2' + path, @headers)
       end
       request.add_field('Content-Type', 'application/json')
       request.body = json
