@@ -28,6 +28,7 @@ module Infermedica
       uri = URI.parse(@endpoint)
       @http = Net::HTTP.new(uri.host, uri.port)
       @http.use_ssl = true
+      @http.verify_mode = OpenSSL::SSL::VERIFY_NONE
 
       @headers = {
         'App-Id':  @api_id,
